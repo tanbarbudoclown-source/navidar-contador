@@ -1,8 +1,8 @@
 {
   "rules": {
     "campaign": {
-      ".read": "auth != null && auth.uid === 'REEMPLAZAR_POR_UID_ADMIN'",
-      ".write": "auth != null && auth.uid === 'REEMPLAZAR_POR_UID_ADMIN'",
+      ".read": "auth != null && auth.uid === 'Ho1TYU9nhUdmlNatEsnMZGthGjx1'",
+      ".write": "auth != null && auth.uid === 'Ho1TYU9nhUdmlNatEsnMZGthGjx1'",
       "public": {
         ".read": true
       }
