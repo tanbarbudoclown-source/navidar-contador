@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "campaign": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'REEMPLAZAR_POR_UID_ADMIN'"
+    }
+  }
+}
