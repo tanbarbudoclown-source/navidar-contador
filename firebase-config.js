@@ -1,10 +1,7 @@
-/* Copiá aquí los datos de configuración de tu proyecto Firebase.
-   Se obtienen en Firebase Console > Configuración del proyecto > Tus apps > Web.
-   Los datos web son identificadores públicos; protegé las escrituras con database.rules.json.
-*/
+/* Configuración pública del proyecto Firebase. Las reglas de Realtime Database protegen los datos y las escrituras. */
 window.NAVIDAR_FIREBASE = {
-  apiKey: "",
-  projectId: "",
-  databaseURL: "",
+  apiKey: "AIzaSyCF-nLWsWRUvioueDyK3W3ctTev3ISL7s8",
+  projectId: "navidar-contador",
+  databaseURL: "https://navidar-contador-default-rtdb.firebaseio.com",
   currency: "ARS"
 };
