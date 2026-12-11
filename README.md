@@ -22,7 +22,7 @@ La vista de demostración guarda datos en el navegador actual. Para que los camb
 7. Publicá los archivos en un hosting HTTPS.
 8. En OBS, agregá una Fuente de navegador con la URL pública seguida de `?view=overlay`. Usá 1920 × 1080 para una escena horizontal.
 
-Las reglas permiten lectura pública del total para que OBS pueda mostrarlo. Solo el UID administrador puede cambiar la campaña o los aportes. No guardes nombres, teléfonos ni comprobantes en el historial.
+La vista pública solo lee `/campaign/public` (nombre, meta y total). El historial se guarda en `/campaign/donations` y solo el UID administrador puede leerlo o modificarlo. No guardes nombres, teléfonos ni comprobantes.
 
 ## Operación
 
@@ -34,4 +34,7 @@ Las reglas permiten lectura pública del total para que OBS pueda mostrarlo. Sol
 
 ## GitHub Pages
 
-El proyecto es estático y puede publicarse en GitHub Pages. Antes de hacerlo, configurá Firebase y las reglas de seguridad descritas arriba. La página administrativa requiere las credenciales del usuario creado en Firebase Authentication.
+1. En el repositorio, abrí **Settings > Pages**.
+2. En **Build and deployment**, seleccioná **Deploy from a branch**.
+3. Elegí la rama `main` y la carpeta `/(root)`; presioná **Save**.
+4. Esperá a que GitHub muestre la URL publicada. Antes de usarla, completá Firebase y publicá sus reglas de seguridad. La página de administración usa el usuario creado en Firebase Authentication.
