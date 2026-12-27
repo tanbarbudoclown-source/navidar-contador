@@ -1,40 +1,31 @@
-# Navidar — contador en vivo
+# Gráficas en vivo para OBS
 
-Contador manual para una campaña solidaria. Tiene un panel de administración para anotar aportes y una vista pública pensada para agregar a OBS como Fuente de navegador. No procesa pagos ni solicita datos de donantes.
+Panel web para controlar textos y gráficas de una transmisión desde una PC o un celular. La vista pública es una fuente de navegador para OBS y se actualiza al guardar desde el panel.
 
-## Vista rápida
+## Enlaces
 
-- Panel: `index.html` (sin configurar Firebase funciona en modo demostración local).
-- Vista para OBS: `index.html?view=overlay`.
-- Moneda inicial: ARS.
-- Colores: azul profundo, turquesa, coral y dorado.
+- Panel privado: abrir la página principal del sitio y entrar con el usuario de Firebase Authentication.
+- Vista para OBS: agregar `?view=overlay` al final de la URL publicada.
+- Tamaño sugerido en OBS: 1920 × 1080.
+- Moneda: no se usa; esta versión muestra nombres, redes y mensajes.
 
-## Para sincronizar el panel con OBS
+## Datos que se pueden mostrar
 
-La vista de demostración guarda datos en el navegador actual. Para que los cambios se sincronicen desde el panel publicado hacia OBS, configurá Firebase Realtime Database y autenticación de administrador:
+- Nombre, programa o canal.
+- Cargo o segunda línea.
+- Instagram, Facebook, YouTube y TikTok.
+- Aviso o mensaje breve.
+- Color de acento.
+- Activar u ocultar la gráfica sin borrar los datos.
 
-1. Creá un proyecto Firebase y una app web.
-2. En Authentication, habilitá el proveedor Correo electrónico/Contraseña y creá el usuario administrador.
-3. Creá una Realtime Database.
-4. En Authentication > Usuarios, copiá el UID del usuario administrador.
-5. En `database.rules.json`, reemplazá `REEMPLAZAR_POR_UID_ADMIN` por ese UID y publicá estas reglas.
-6. En `firebase-config.js`, completá `apiKey`, `projectId` y `databaseURL` con los valores de la app web. Para pesos argentinos, dejá `currency: "ARS"`.
-7. Publicá los archivos en un hosting HTTPS.
-8. En OBS, agregá una Fuente de navegador con la URL pública seguida de `?view=overlay`. Usá 1920 × 1080 para una escena horizontal.
+La vista para OBS coloca la gráfica abajo a la izquierda y deja transparente el resto del lienzo. El modo elegido determina si aparecen el nombre, las redes o el mensaje.
 
-La vista pública solo lee `/campaign/public` (nombre, meta y total). El historial se guarda en `/campaign/donations` y solo el UID administrador puede leerlo o modificarlo. No guardes nombres, teléfonos ni comprobantes.
+## Firebase
 
-## Operación
+La configuración pública se encuentra en `firebase-config.js`. El panel usa Firebase Authentication con correo y contraseña. Realtime Database guarda los datos publicados en `/campaign/public`; solo el usuario administrador puede escribir, y la vista de OBS puede leer esa información.
 
-1. Abrí la página del panel e iniciá sesión.
-2. Anotá cada aporte y presioná **Sumar al contador**.
-3. Si hubo un error, quitá el registro desde el historial.
-4. Cambiá nombre, frase o meta en **Campaña y meta**.
-5. La vista de OBS refleja los cambios en pocos segundos.
+Las reglas están en `database.rules.json`. Si se cambia el UID del administrador, también hay que actualizar las reglas en Firebase Console y publicarlas. No guardes contraseñas ni datos personales privados en los campos de la gráfica: la vista de OBS es pública.
 
-## GitHub Pages
+## Publicación
 
-1. En el repositorio, abrí **Settings > Pages**.
-2. En **Build and deployment**, seleccioná **Deploy from a branch**.
-3. Elegí la rama `main` y la carpeta `/(root)`; presioná **Save**.
-4. Esperá a que GitHub muestre la URL publicada. Antes de usarla, completá Firebase y publicá sus reglas de seguridad. La página de administración usa el usuario creado en Firebase Authentication.
+GitHub Pages publica desde `main` y `/(root)`. Al subir un cambio a la rama, GitHub vuelve a desplegar el sitio. En OBS, usa la URL pública seguida de `?view=overlay` como fuente de navegador.
