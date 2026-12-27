@@ -40,7 +40,7 @@
     const accents={teal:"#22c6ad",gold:"#ffd45c",coral:"#ff786b",blue:"#67b7ff"};
     const modes={name:"Nombre y cargo",socials:"Redes sociales",message:"Aviso o mensaje"};
     const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    const apiBase=()=>String(CONFIG.databaseURL||"").replace(/\\/+$/,"");
+    const apiBase=()=>String(CONFIG.databaseURL||"").replace(/\/+$/,"");
     const demoLoad=()=>{try{return {...defaults,...JSON.parse(localStorage.getItem("navidar-graphics-state")||"{}")}}catch{return {...defaults}}};
     const demoSave=()=>{localStorage.setItem("navidar-graphics-state",JSON.stringify(state));window.dispatchEvent(new Event("navidar-graphics-update"))};
     async function getPublic(){
